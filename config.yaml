@@ -1,4 +1,4 @@
-languageCode: en-us
+locale: en-us
 baseurl: "https://blog.mindofdriz.cc"
 title: Mind of driz
 theme: ["PaperMod"]
