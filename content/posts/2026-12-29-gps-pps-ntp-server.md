@@ -8,7 +8,7 @@ draft: false
 summary: My network has been getting its time from a USB GPS receiver passed through to a VM on ESXi. The latency was bad enough that ntpd regularly decided a random server on the internet was more trustworthy than my own GPS. It also meant that any ESXi maintenance took my time server down with it. I had a spare ESP32 sitting around, so I built a small dedicated NTP server with it and a GPS module that has a PPS output. Claude wrote the firmware, I did the rest.
 ---
 
-My network has been getting its time from a USB GPS receiver passed through to a VM on ESXi. The latency was bad enough that ntpd regularly decided a random server on the internet was more trustworthy than my own GPS. It also meant that any ESXi maintenance took my time server down with it. I had a spare ESP32 sitting around, so I built a small dedicated NTP server with it and a GPS module that has a PPS output. Claude wrote the firmware, I did the rest, and [I only broke DNS and DHCP for the whole house once.](#where-i-hurt-myself)
+My network has been getting its time from a USB GPS receiver passed through to a VM on ESXi. The latency was bad enough that ntpd regularly decided a random server on the internet was more trustworthy than my own GPS. It also meant that any ESXi maintenance took my time server down with it. I had a spare ESP32 sitting around, so I built a small dedicated NTP server with it and a GPS module that has a PPS output. Claude wrote the firmware, I did the rest, and [I only broke DNS and DHCP for the whole house once.](#where-i-broke-dns-and-dhcp-for-the-whole-network)
 
 I originally followed [Millisecond accurate Chrony NTP with a USB GPS for $12 USD](https://austinsnerdythings.com/2021/09/29/millisecond-accurate-chrony-ntp-with-a-usb-gps-for-12-usd/) from Austin's Nerdy Things to prep for this project. It covers a USB GPS without PPS, aims for +/- 10 milliseconds, and does a great job of explaining how to measure and correct the delay. If that's good enough for you, and it is for most people, start there.
 
@@ -37,7 +37,6 @@ You need to get that pulse to something that can timestamp it quickly. A microco
 
 The ESP32 I had sitting around was a WT32-ETH01, which has Ethernet built in. That's ideal for this, since wifi adds latency that varies, and variable latency is what I was trying to get rid of. The GPS is a GT-U7, which is also the module recommended in the article above, and it has a PPS pin.
 
-```
 * WT32-ETH01 (ESP32 with Ethernet)
 * Goouuu Tech GT-U7 GPS module (NEO-6M compatible) with antenna, [this is a newer version of the one I used](https://www.amazon.com/dp/B084MK8BS2)
 * 5V USB wall adapter, 1A or better (i used a super old HTC phone brick from 2010 or so)
@@ -48,7 +47,6 @@ The ESP32 I had sitting around was a WT32-ETH01, which has Ethernet built in. Th
 * Pinecil V2 soldering iron with the stock ST-B2 tip
 * Anker Nano Charger Neo USB-C PD charger (A120M) and a USB-C to USB-C cable, to power the Pinecil
 * Solder, and header pins if your boards don't come with them
-```
 
 On most USB cables red is 5V and black is GND, but verify that with a meter before you connect anything. The board has both a 5V and a 3.3V power pin, but its serial TX/RX pins are 3.3V, so set your serial adapter to 3.3V if it has the option. In my case my USB-to-TTL has TTL levels at 3.3V, pinout is below.
 
